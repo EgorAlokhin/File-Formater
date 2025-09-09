@@ -1,0 +1,73 @@
+{%load static%}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>File Formater</title>
+    <link rel="stylesheet" href="{%static 'css/style.css'%}">
+</head>
+<body>
+    <div id="overlay" class="overlay">
+        <div class="popup" id="popup">
+            <span class="close_btn" id="close_btn">&#9421</span>
+            <p>My platform automatically formats Word documents to match the most widely used academic styles, including MLA, APA, and Chicago. Please note that the site is currently in Beta, which means it may not yet handle quotations or source citations. I am actively improving, and future updates will expand formatting support for references and citations.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Transform Your File Into Any Style You Like in One Click</h1>
+
+        <div class="upload_container">
+        <form method="post" enctype="multipart/form-data">
+            {%csrf_token%}
+            <div class="input_file_upload">
+                <input id="document" type="file" name="document" class="input_document" required>
+                <label for="document">Load the document</label>
+                <span id="file_name">File not selected</span>
+            </div>
+            <select name="format_name" id="format_name">
+                <option value="MLA">MLA</option>
+                <option value="APA">APA 7th Edition</option>
+                <option value="Chicago">Chicago 18th/Turabian 9th</option>
+            </select>
+            <button type="submit" id="upload_button">Upload</button>
+        </form>
+        {%if file_url%}
+        <div class="success_message">File Uploaded Successfully: <a href="{{file_url}}">{{file_name}}</a></div>
+        {%endif%}
+
+        </div>
+    </div>
+
+    <button class="open_info_btn" id="open_info_btn">&#9432;</button>
+
+    <script>
+        let input = document.getElementById('document')
+        let file_name = document.getElementById('file_name')
+
+        input.addEventListener('change', function(){
+            if(input.files.length > 0){
+                file_name.textContent = input.files[0].name
+            } else {
+                file_name.textContent = "File not selected"
+            }
+        })
+
+        let overlay = document.getElementById("overlay")
+        let close_btn = document.getElementById("close_btn")
+        let open_info_btn = document.getElementById("open_info_btn")
+
+        window.onload=()=>{
+            overlay.style.display = "flex"
+
+        }
+
+        close_btn.addEventListener('click', ()=>{
+            overlay.style.display = "none"
+        })
+
+        open_info_btn.addEventListener('click', ()=>{
+            overlay.style.display = "flex"
+        })
+    </script>
+</body>
+</html>
